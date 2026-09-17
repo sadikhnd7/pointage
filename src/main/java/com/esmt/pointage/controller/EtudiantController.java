@@ -9,7 +9,7 @@ import java.util.List;
 public class EtudiantController {
     private final EtudiantRepository etudiantRepository;
     public EtudiantController(EtudiantRepository etudiantRepository) {
-    this.etudiantRepository = etudiantRepository;
+        this.etudiantRepository = etudiantRepository;
     }
 
     @GetMapping("/api/etudiants")

@@ -22,7 +22,6 @@ public class QRCodeController {
     }
     @PostMapping("/api/qrcode")
     public QRCode addQRCode(@RequestBody QRCode qrCode){
-
         return qrCodeRepository.save(qrCode);
     }
 
