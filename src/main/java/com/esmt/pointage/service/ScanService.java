@@ -55,6 +55,11 @@ public class ScanService {
         Etudiant etudiant = etudiantRepository.findById(etudiantID)
                 .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND,"Etudiant non trouvé"));
 
+        LocalDateTime debutJournee = LocalDateTime.now().toLocalDate().atStartOfDay();
+        if (scanRepository.existsByEtudiantAndDateBetween(etudiant, debutJournee, LocalDateTime.now())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Vous avez déjà scanné aujourd'hui");
+        }
+
         Scan scan = new Scan();
             scan.setEtudiant(etudiant);
             scan.setDate(LocalDateTime.now());
@@ -64,7 +69,7 @@ public class ScanService {
 
     }
 
-    @Scheduled(cron = "0 0 17 * * * ")
+    @Scheduled(cron = "0 0 10 * * * ")
     public void marquerAbsent() {
         LocalDateTime debutJournee = LocalDateTime.now().toLocalDate().atStartOfDay();
         LocalDateTime maintenant = LocalDateTime.now();
@@ -76,10 +81,11 @@ public class ScanService {
                 scan.setEtudiant(etudiant);
                 scan.setDate(LocalDateTime.now());
                 scan.setStatut(statut);
-                scanRepository.save(scan);
+                 scanRepository.save(scan);
 
             }
         }
+
     }
 
 }

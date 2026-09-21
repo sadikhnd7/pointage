@@ -34,4 +34,9 @@ public class ScanController {
         return scanService.validerScan(request.getEtudiantId(), request.getCodeScanne());
 
     }
+
+    @PostMapping("/api/scan/test-absents")
+    void testerAbsents() {
+        scanService.marquerAbsent();
+    }
 }
