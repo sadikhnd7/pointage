@@ -69,6 +69,20 @@ public class ScanService {
 
     }
 
+    public Scan changerStatut(Long scanID, String nouveauStatut){
+    Scan scan = scanRepository.findById(scanID)
+            .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND,"Erreur 404"));
+
+        if (nouveauStatut.equals("Fuyard")
+                && !scan.getStatut().equals("À l'heure")
+                && !scan.getStatut().equals("En retard")) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Erreur");
+        }else {
+            scan.setStatut(nouveauStatut);
+        }
+        return scanRepository.save(scan);
+    }
+
     @Scheduled(cron = "0 0 10 * * * ")
     public void marquerAbsent() {
         LocalDateTime debutJournee = LocalDateTime.now().toLocalDate().atStartOfDay();

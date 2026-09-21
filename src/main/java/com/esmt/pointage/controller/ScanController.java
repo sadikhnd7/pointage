@@ -4,10 +4,9 @@ import com.esmt.pointage.dto.ScanRequest;
 import com.esmt.pointage.entity.Scan;
 import com.esmt.pointage.repository.ScanRepository;
 import com.esmt.pointage.service.ScanService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -33,6 +32,11 @@ public class ScanController {
     Scan validerScan(@RequestBody ScanRequest request){
         return scanService.validerScan(request.getEtudiantId(), request.getCodeScanne());
 
+    }
+
+    @PutMapping("/api/scan/{id}/statut")
+    Scan modifierStatut(@PathVariable Long id, @RequestBody String nouveauStatut) {
+        return scanService.changerStatut(id,nouveauStatut);
     }
 
     @PostMapping("/api/scan/test-absents")

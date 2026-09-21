@@ -13,7 +13,8 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(org.springframework.http.HttpMethod.DELETE, "/api/**").hasRole("ADMIN")
+                        .requestMatchers(org.springframework.http.HttpMethod.DELETE, "/api/**").hasRole("ADMIN" )
+                        .requestMatchers(org.springframework.http.HttpMethod.PUT, "/api/scan/*/statut").hasAnyRole("ADMIN","PROFESSEUR")
                         .anyRequest().authenticated()
                 )
                 .httpBasic(basic -> {})

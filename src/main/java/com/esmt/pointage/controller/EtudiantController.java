@@ -14,15 +14,18 @@ public class EtudiantController {
 
     @GetMapping("/api/etudiants")
     List<Etudiant> getEtudiants() {
-    return etudiantRepository.findAll();
+
+        return etudiantRepository.findAll();
     }
     @PostMapping("/api/etudiants")
     public Etudiant addEtudiant(@RequestBody Etudiant etudiant) {
-    return etudiantRepository.save(etudiant);
+
+        return etudiantRepository.save(etudiant);
     }
 
     @DeleteMapping("/api/etudiants/{id}")
     void supprimerEtudiant(@PathVariable Long id) {
+
         etudiantRepository.deleteById(id);
     }
 

@@ -9,7 +9,6 @@ public class QRCode {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String code;
-    private Boolean active;
     public QRCode() {
 
     }
@@ -30,13 +29,8 @@ public class QRCode {
         this.code = code;
     }
 
-    public Boolean isActive() {
-        return active;
-    }
-
-    public void setActive(Boolean active) {
-        this.active = active;
-    }
-
 
 }
+
+
+
