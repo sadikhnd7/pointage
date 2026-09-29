@@ -39,8 +39,8 @@ public class ScanController {
         return scanService.changerStatut(id,nouveauStatut);
     }
 
-    @PostMapping("/api/scan/test-absents")
+   /* @PostMapping("/api/scan/test-absents")
     void testerAbsents() {
         scanService.marquerAbsent();
-    }
+    }*/
 }

@@ -12,7 +12,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
@@ -71,7 +70,7 @@ public class ScanService {
 
     public Scan changerStatut(Long scanID, String nouveauStatut){
     Scan scan = scanRepository.findById(scanID)
-            .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND,"Erreur 404"));
+             .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND,"Erreur 404"));
 
         if (nouveauStatut.equals("Fuyard")
                 && !scan.getStatut().equals("À l'heure")
@@ -83,7 +82,7 @@ public class ScanService {
         return scanRepository.save(scan);
     }
 
-    @Scheduled(cron = "0 0 10 * * * ")
+   /* @Scheduled(cron = "0 0 10 * * * ")
     public void marquerAbsent() {
         LocalDateTime debutJournee = LocalDateTime.now().toLocalDate().atStartOfDay();
         LocalDateTime maintenant = LocalDateTime.now();
@@ -100,6 +99,6 @@ public class ScanService {
             }
         }
 
-    }
+    }*/
 
 }

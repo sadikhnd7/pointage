@@ -16,14 +16,17 @@ public class Configuration {
     }
 
     public void setId(Long id) {
+
         this.id = id;
     }
 
     public LocalTime getHeureLimite() {
+
         return heureLimite;
     }
 
     public void setHeureLimite(LocalTime heureLimite) {
+
         this.heureLimite = heureLimite;
     }
 }

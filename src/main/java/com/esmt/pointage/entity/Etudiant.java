@@ -1,5 +1,6 @@
 package com.esmt.pointage.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 @Entity
@@ -10,7 +11,10 @@ public class Etudiant {
     private String nom;
     private String prenom;
     private String email;
+
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
+
     @ManyToOne
     private Classe classe;
     public Etudiant() {
