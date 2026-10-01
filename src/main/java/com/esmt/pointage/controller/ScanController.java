@@ -21,7 +21,7 @@ public class ScanController {
 
     @GetMapping("/api/scan")
     public List<Scan> scanList(){
-        return scanRepository.findAll();
+        return scanRepository.findAllByOrderByDateDesc();
     }
     @PostMapping("/api/scan")
     public Scan scan(@RequestBody Scan scan){
