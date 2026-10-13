@@ -1,5 +1,6 @@
 package com.esmt.pointage.controller;
 
+import com.esmt.pointage.dto.EtatScanReponse;
 import com.esmt.pointage.dto.ScanRequest;
 import com.esmt.pointage.entity.Scan;
 import com.esmt.pointage.repository.ScanRepository;
@@ -21,7 +22,7 @@ public class ScanController {
 
     @GetMapping("/api/scan")
     public List<Scan> scanList(){
-        return scanRepository.findAllByOrderByDateDesc();
+        return scanRepository.findAllByOrderByHeureEntreeDesc();
     }
     @PostMapping("/api/scan")
     public Scan scan(@RequestBody Scan scan){
@@ -43,4 +44,9 @@ public class ScanController {
     void testerAbsents() {
         scanService.marquerAbsent();
     }*/
+    @GetMapping("api/scan/etat/{etudiantID}")
+    EtatScanReponse etat(@PathVariable Long etudiantID){
+        return scanService.etatDuJour(etudiantID);
+    }
+
 }

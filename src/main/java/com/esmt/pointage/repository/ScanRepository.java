@@ -5,8 +5,10 @@ import com.esmt.pointage.entity.Scan;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 public interface ScanRepository extends JpaRepository<Scan, Long> {
-    List<Scan> findAllByOrderByDateDesc();
-    boolean existsByEtudiantAndDateBetween(Etudiant etudiant, LocalDateTime debut, LocalDateTime fin);
+    List<Scan> findAllByOrderByHeureEntreeDesc();
+    boolean existsByEtudiantAndHeureEntreeBetween(Etudiant etudiant, LocalDateTime debut, LocalDateTime fin);
+    Optional<Scan> findFirstByEtudiantAndHeureEntreeBetween(Etudiant etudiant, LocalDateTime debut, LocalDateTime fin);
 }

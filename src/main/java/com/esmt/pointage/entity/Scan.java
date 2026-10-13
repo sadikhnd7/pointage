@@ -10,7 +10,8 @@ public class Scan {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private LocalDateTime date;
+    private LocalDateTime heureEntree;
+    private LocalDateTime heureSortie;
     private String statut;
     @ManyToOne
     private Etudiant etudiant;
@@ -28,12 +29,20 @@ public class Scan {
         this.id = id;
     }
 
-    public LocalDateTime getDate() {
-        return date;
+    public LocalDateTime getHeureEntree() {
+        return heureEntree;
     }
 
-    public void setDate(LocalDateTime date) {
-        this.date = date;
+    public void setHeureEntree(LocalDateTime heureEntree) {
+        this.heureEntree = heureEntree;
+    }
+
+    public LocalDateTime getHeureSortie() {
+        return heureSortie;
+    }
+
+    public void setHeureSortie(LocalDateTime heureSortie) {
+        this.heureSortie = heureSortie;
     }
 
     public String getStatut() {
