@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -20,9 +21,7 @@ public class ScanService {
     private final ScanRepository scanRepository;
     private final QRCodeRepository qrCodeRepository;
     private final EtudiantRepository etudiantRepository;
-    /*private final ConfigurationRepository configurationRepository;*/
-
-
+    private static final List<String> STATUTS_PROFESSEUR = List.of("Présent", "Retard", "Fuyard");
 
     public ScanService(ScanRepository scanRepository, QRCodeRepository qrCodeRepository, EtudiantRepository etudiantRepository /*ConfigurationRepository configurationRepository*/) {
         this.scanRepository = scanRepository;
@@ -38,20 +37,6 @@ public class ScanService {
     if(!codeScanne.equals(qrCodeActuel.getCode())){
         throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"QR code invalide");
     }
-
-    /*Configuration configuration = configurationRepository.findFirstByOrderByIdAsc()
-            .orElse(new Configuration());
-
-        if (configuration.getHeureLimite() == null){
-            configuration.setHeureLimite(LocalTime.of(8,15));
-        }
-
-    String statut;
-    if(LocalTime.now().isAfter(configuration.getHeureLimite())){
-    statut ="En retard";
-    }else{
-        statut ="À l'heure";
-    }*/
 
         Etudiant etudiant = etudiantRepository.findById(etudiantID)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Etudiant non trouvé"));
@@ -80,6 +65,7 @@ public class ScanService {
             nouveauScan.setHeureEntree(maintenant);
             nouveauScan.setQrcode(qrCodeActuel);
             nouveauScan.setStatut("Présent");
+            nouveauScan.setConfirme(false);
             return scanRepository.save(nouveauScan);
         }
 
@@ -92,20 +78,40 @@ public class ScanService {
 
 
 
-    public Scan changerStatut(Long scanID, String nouveauStatut){
-    Scan scan = scanRepository.findById(scanID)
-             .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND,"Erreur 404"));
+    public Scan changerStatut(Long scanID, String nouveauStatut) {
+        Scan scan = scanRepository.findById(scanID)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Scan introuvable"));
 
-        if (nouveauStatut.equals("Fuyard")
-                && !scan.getStatut().equals("Présent")){
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Erreur");
-        }else {
-            scan.setStatut(nouveauStatut);
+        if (!STATUTS_PROFESSEUR.contains(nouveauStatut)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Statut autorisé : Présent, Retard ou Fuyard");
         }
+        if ("Absent".equals(scan.getStatut())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Le statut d'un étudiant absent ne peut pas être modifié");
+        }
+
+        scan.setStatut(nouveauStatut);
+        scan.setConfirme(true);
         return scanRepository.save(scan);
     }
 
-   @Scheduled(cron = "0 0 10 * * * ")
+    public int validerAppel(Long classeId) {
+        LocalDateTime maintenant = LocalDateTime.now();
+        LocalDateTime debutJournee = maintenant.toLocalDate().atStartOfDay();
+
+        List<Scan> aConfirmer = scanRepository
+                .findByEtudiantClasseIdAndHeureEntreeBetweenAndStatutAndConfirmeFalse(
+                        classeId, debutJournee, maintenant, "Présent");
+
+        for (Scan scan : aConfirmer) {
+            scan.setConfirme(true);
+        }
+        scanRepository.saveAll(aConfirmer);
+        return aConfirmer.size();
+    }
+
+   @Scheduled(cron = "0 0 17 * * MON-FRI ")
     public void marquerAbsent() {
         LocalDateTime debutJournee = LocalDateTime.now().toLocalDate().atStartOfDay();
         LocalDateTime maintenant = LocalDateTime.now();
@@ -117,10 +123,16 @@ public class ScanService {
                 scan.setEtudiant(etudiant);
                 scan.setHeureEntree(LocalDateTime.now());
                 scan.setStatut(statut);
-                 scanRepository.save(scan);
+                scanRepository.save(scan);
 
             }
         }
+       List<Scan> nonConfirmes = scanRepository
+               .findByHeureEntreeBetweenAndStatutAndConfirmeFalse(debutJournee, maintenant, "Présent");
+       for (Scan scan : nonConfirmes) {
+           scan.setStatut("Non confirmé");
+       }
+       scanRepository.saveAll(nonConfirmes);
     }
     private static final long delai_secondes = 600;
     public EtatScanReponse etatDuJour(Long etudiantID){

@@ -13,6 +13,7 @@ public class Scan {
     private LocalDateTime heureEntree;
     private LocalDateTime heureSortie;
     private String statut;
+    private Boolean confirme = false;
     @ManyToOne
     private Etudiant etudiant;
     @ManyToOne
@@ -51,6 +52,14 @@ public class Scan {
 
     public void setStatut(String statut) {
         this.statut = statut;
+    }
+
+    public Boolean getConfirme() {
+        return confirme;
+    }
+
+    public void setConfirme(Boolean confirme) {
+        this.confirme = confirme;
     }
 
     public Etudiant getEtudiant() {

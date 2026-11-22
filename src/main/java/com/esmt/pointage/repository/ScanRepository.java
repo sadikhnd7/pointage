@@ -11,4 +11,6 @@ public interface ScanRepository extends JpaRepository<Scan, Long> {
     List<Scan> findAllByOrderByHeureEntreeDesc();
     boolean existsByEtudiantAndHeureEntreeBetween(Etudiant etudiant, LocalDateTime debut, LocalDateTime fin);
     Optional<Scan> findFirstByEtudiantAndHeureEntreeBetween(Etudiant etudiant, LocalDateTime debut, LocalDateTime fin);
+    List<Scan> findByEtudiantClasseIdAndHeureEntreeBetweenAndStatutAndConfirmeFalse(Long classeId, LocalDateTime debut, LocalDateTime fin, String statut);
+    List<Scan> findByHeureEntreeBetweenAndStatutAndConfirmeFalse(LocalDateTime debut, LocalDateTime fin, String statut);
 }

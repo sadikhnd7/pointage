@@ -48,5 +48,9 @@ public class ScanController {
     EtatScanReponse etat(@PathVariable Long etudiantID){
         return scanService.etatDuJour(etudiantID);
     }
+    @PostMapping("/api/scan/valider-appel/{classeId}")
+    int validerAppel(@PathVariable Long classeId) {
+        return scanService.validerAppel(classeId);
+    }
 
 }

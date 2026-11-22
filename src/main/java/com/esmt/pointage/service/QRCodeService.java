@@ -19,7 +19,7 @@ public class QRCodeService {
          qrCode.setCode(UUID.randomUUID().toString());
         return qrCodeRepository.save(qrCode);
     }
-    @Scheduled(fixedRate = 300000)
+    @Scheduled(fixedRate = 3000000)
     public void rafraichirQrCode() {
         regenererQRCode();
     }
