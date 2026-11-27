@@ -27,7 +27,6 @@ public class ScanService {
         this.scanRepository = scanRepository;
         this.qrCodeRepository = qrCodeRepository;
         this.etudiantRepository = etudiantRepository;
-        /*this.configurationRepository = configurationRepository;*/
     }
 
     public Scan validerScan(Long etudiantID, String codeScanne){
@@ -86,9 +85,9 @@ public class ScanService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "Statut autorisé : Présent, Retard ou Fuyard");
         }
-        if ("Absent".equals(scan.getStatut())) {
+        if ("Absent".equals(scan.getStatut()) || "Non confirmé".equals(scan.getStatut())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
-                    "Le statut d'un étudiant absent ne peut pas être modifié");
+                    "Le statut d'un étudiant absent ou non confirmé ne peut pas être modifié");
         }
 
         scan.setStatut(nouveauStatut);
